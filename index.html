@@ -7,15 +7,13 @@
   <meta name="description" content="Domingo 20 de diciembre de 2026, 16:00 hrs en Nova Salón de Eventos. Te invitamos a celebrar nuestra boda." />
 
   <!-- =====================================================================
-       VISTA PREVIA PARA WHATSAPP (OPEN GRAPH)
-       Al publicar en GitHub Pages, reemplazamos estas dos líneas con tu
-       enlace real (WhatsApp exige enlaces https completos).
+       VISTA PREVIA PARA WHATSAPP (OPEN GRAPH) - ENLACE OFICIAL NETLIFY
        ===================================================================== -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nuestra Boda | Kevin David & Bety Victoria" />
   <meta property="og:description" content="Domingo 20 de diciembre de 2026 · 16:00 hrs · Nova Salón de Eventos. Abre nuestra invitación para ver la ubicación y confirmar tu asistencia." />
-  <meta property="og:url" content="https://favio905.github.io/boda-kevin-y-bety/" />
-  <meta property="og:image" content="https://github.com/favio905/boda-kevin-y-bety/blob/main/qr-ubicacion.png" />
+  <meta property="og:url" content="https://boda-kevin-y-bety.netlify.app/" />
+  <meta property="og:image" content="https://boda-kevin-y-bety.netlify.app/portada.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -138,7 +136,7 @@
       overflow: hidden;
     }
 
-    /* Foto de portada opcional (si no subes portada.jpg se oculta sin error) */
+    /* Foto de portada opcional (si subes portada.jpg aparece sutil de fondo) */
     .hero-bg-img {
       position: absolute;
       inset: 0;
@@ -893,11 +891,11 @@
     }
 
     /* =====================================================================
-       BOTÓN FLOTANTE DE MÚSICA Y MODALES
+       BOTÓN FLOTANTE DE MÚSICA (A LA IZQUIERDA) Y MODALES
        ===================================================================== */
     .music-fab {
       position: fixed;
-      right: 18px;
+      left: 18px;
       bottom: 18px;
       width: 48px;
       height: 48px;
@@ -1598,7 +1596,6 @@
       bgMusic.play().then(() => {
         musicToggle.classList.add("visible", "playing");
       }).catch(() => {
-        // Si el navegador bloquea la reproducción automática, deja el botón visible para tocar
         if (!musicMissing) musicToggle.classList.add("visible");
       });
     }
@@ -1609,7 +1606,6 @@
       startMusic();
     });
 
-    // Permite desbloquear si el invitado desliza directamente en móvil
     window.addEventListener("touchmove", () => {
       if (document.body.classList.contains("locked")) {
         document.body.classList.remove("locked");
@@ -1630,7 +1626,6 @@
       }
     });
 
-    // Pausa la música al cambiar de pestaña o volver a WhatsApp
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         wasPlayingBeforeHide = !bgMusic.paused;
